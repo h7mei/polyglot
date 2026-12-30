@@ -1,0 +1,45 @@
+namespace basic.error_handling
+
+@derive(Copy, Show)
+pub struct DivideByZero {}
+
+// fails mencantumkan error yang bisa dilempar.
+pub fn divide(a: i64, b: i64) -> i64 fails { DivideByZero } {
+    if b == 0 {
+        fail DivideByZero {}
+    }
+    a / b
+}
+
+pub fn divide_or_zero(a: i64, b: i64) -> i64 {
+    // ?? memberi nilai pengganti jika gagal.
+    divide(a, b) ?? 0
+}
+
+pub fn describe(a: i64, b: i64) -> str {
+    // try/catch menangani error.
+    try {
+        "${divide(a, b)?}"
+    } catch {
+        DivideByZero {} => "tidak bisa dibagi nol",
+    }
+}
+
+pub fn parse_age(text: str) -> u64 {
+    std.num.parse_u64(text.trim()) ?? 0
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("10 / 2 = ${describe(10, 2)}\n")?
+    std.sys.Stdio.write_out("10 / 0 = ${describe(10, 0)}\n")?
+    std.sys.Stdio.write_out("fallback: ${divide_or_zero(10, 0)}\n")?
+    std.sys.Stdio.write_out("umur: ${parse_age(" 21 ")}\n")?
+}
+
+test "errors are handled" {
+    assert divide(10, 2)? == 5
+    assert divide_or_zero(10, 0) == 0
+    assert describe(10, 0) == "tidak bisa dibagi nol"
+    assert parse_age(" 21 ") == 21
+    assert parse_age("abc") == 0
+}

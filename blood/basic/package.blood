@@ -1,0 +1,6 @@
+Package {
+    name: "basic"
+    version: "0.1.0"
+    entry: "basic.hello_world.main"
+    toolchain: "0.0.26"
+}

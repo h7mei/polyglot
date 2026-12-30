@@ -1,0 +1,58 @@
+namespace basic.control_flow
+
+// if adalah ekspresi, jadi bisa mengembalikan nilai.
+pub fn grade(score: u64) -> str {
+    if score >= 80 {
+        "A"
+    } else if score >= 60 {
+        "B"
+    } else {
+        "C"
+    }
+}
+
+// match harus mencakup semua kemungkinan.
+pub fn day_name(day: u64) -> str {
+    match day {
+        1 => "Senin",
+        2 => "Selasa",
+        6 | 7 => "akhir pekan",
+        _ => "hari lain",
+    }
+}
+
+pub fn sum_to(n: u64) -> u64 {
+    let total: u64 = 0
+    // 1..=n termasuk n. 0..n tidak termasuk n.
+    for i in 1..=n {
+        total += i
+    }
+    total
+}
+
+pub fn countdown(from: u64) -> str {
+    let out = ""
+    let i = from
+    while i > 0 {
+        out.push("$i ")
+        i -= 1
+    }
+    out.push("mulai!")
+    out
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("nilai 85: ${grade(85)}\n")?
+    std.sys.Stdio.write_out("hari 6: ${day_name(6)}\n")?
+    std.sys.Stdio.write_out("jumlah 1..10: ${sum_to(10)}\n")?
+    std.sys.Stdio.write_out("${countdown(3)}\n")?
+}
+
+test "branches and loops" {
+    assert grade(85) == "A"
+    assert grade(60) == "B"
+    assert grade(10) == "C"
+    assert day_name(7) == "akhir pekan"
+    assert sum_to(10) == 55
+    assert countdown(3) == "3 2 1 mulai!"
+}

@@ -1,0 +1,49 @@
+namespace basic.function
+
+pub fn add(a: i64, b: i64) -> i64 {
+    a + b
+}
+
+// Parameter dengan nilai default.
+pub fn welcome(name: str, greeting: str = "halo") -> str {
+    "$greeting, $name"
+}
+
+// mut: mengubah nilai milik pemanggil.
+pub fn increment(mut n: u64) {
+    n += 1
+}
+
+// move: mengambil alih kepemilikan nilai.
+pub fn take_all(move items: Vec<u64>) -> u64 {
+    items.len()
+}
+
+// Closure dikirim langsung ke pemanggilan.
+pub fn evens(xs: Vec<u64>) -> Vec<u64> {
+    xs.filter { x => x % 2 == 0 }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("2 + 3 = ${add(2, 3)}\n")?
+    std.sys.Stdio.write_out("${welcome("Budi")}\n")?
+    std.sys.Stdio.write_out("${welcome("Budi", "pagi")}\n")?
+
+    let n: u64 = 0
+    increment(mut n)
+    std.sys.Stdio.write_out("n = $n\n")?
+
+    let xs: Vec<u64> = [1, 2, 3, 4]
+    let even = evens(xs)
+    std.sys.Stdio.write_out("genap: ${take_all(move even)}\n")?
+}
+
+test "functions" {
+    assert add(2, 3) == 5
+    assert welcome("Budi") == "halo, Budi"
+    let n: u64 = 0
+    increment(mut n)
+    assert n == 1
+    let xs: Vec<u64> = [1, 2, 3, 4]
+    assert take_all(evens(xs)) == 2
+}

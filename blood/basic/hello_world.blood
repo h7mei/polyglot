@@ -1,0 +1,18 @@
+// Setiap file punya namespace sendiri.
+namespace basic.hello_world
+
+// Komentar hanya pakai //. Tidak perlu titik koma.
+pub fn greet(name: str) -> str {
+    // Ekspresi terakhir menjadi nilai kembalian.
+    "hello $name"
+}
+
+// needs: layanan yang dipakai. fails: error yang bisa terjadi.
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    // ? meneruskan error ke pemanggil.
+    std.sys.Stdio.write_out("${greet("world")}\n")?
+}
+
+test "greets by name" {
+    assert greet("world") == "hello world"
+}

@@ -1,0 +1,64 @@
+namespace basic.data_type
+
+pub fn demo() -> str {
+    let out = ""
+
+    // integer
+    let i: i64 = 10
+    let u: u64 = 20
+    out.push("integer: ${i + 5}, ${u * 2}\n")
+
+    // float
+    let f: f64 = 1.5
+    out.push("float: ${f * 2.0}\n")
+
+    // boolean
+    let b: bool = true
+    out.push("boolean: ${b && !false}\n")
+
+    // string: gabungkan dengan interpolasi atau .push()
+    let s: str = "hello"
+    s.push(" world")
+    out.push("string: $s (${s.len()} byte)\n")
+
+    // array dengan panjang tetap
+    let a: [u64; 3] = [1, 2, 3]
+    out.push("array: ${a[0] + a[1] + a[2]}\n")
+
+    // Vec: array dinamis
+    let v: Vec<u64> = [3, 1, 2]
+    v.push(4)
+    v.sort()
+    out.push("vec: ${v.len()} item, pertama ${v[0]}\n")
+
+    // tuple
+    let t: (str, u64) = ("umur", 20)
+    out.push("tuple: ${t.0} = ${t.1}\n")
+
+    // Map
+    let m: Map<str, u64> = Map.new()
+    m.insert("satu", 1)
+    m.insert("dua", 2)
+    out.push("map: ${m.lookup("dua") ?? 0}\n")
+
+    // Option: bisa ada atau kosong
+    let o: Option<u64> = .None
+    out.push("option: ${o ?? 0}\n")
+
+    // konversi tipe
+    let n: i64 = 7
+    out.push("konversi: ${n.to_u64()}\n")
+
+    out
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(demo())?
+}
+
+test "demo shows each type" {
+    let out = demo()
+    assert out.contains("integer: 15, 40")
+    assert out.contains("map: 2")
+    assert out.contains("option: 0")
+}
